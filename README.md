@@ -21,7 +21,7 @@ The answer exists in the private company HR knowledge base, so the system should
 
 Another employee asks:
 
-> “What are the latest public holiday rules in Bangladesh?”
+> “What are the latest public holiday rules in India?”
 
 The internal KB may not contain current public information. The system should recognize weak private evidence, use external search, grade the evidence, and clearly identify the answer as external information requiring HR validation.
 
@@ -36,33 +36,7 @@ Build a secure HR Policy Copilot that:
 6. Shows the LangGraph decision path for transparency and debugging.
 7. Lets authorized HR staff add new company documents.
 
-## 2. Why This Is an FDE Project
-
-A Forward Deployed Engineer does more than build an LLM notebook. The FDE translates a customer problem into a usable product:
-
-```text
-Customer Problem
-      ↓
-Discovery & Requirements
-      ↓
-Solution Architecture
-      ↓
-Data / Knowledge Integration
-      ↓
-Agentic RAG Development
-      ↓
-API Development
-      ↓
-User Interface
-      ↓
-Security + Audit + Testing
-      ↓
-Deployment
-      ↓
-Observe + Improve
-```
-
-## 3. Simple Architecture
+## 2. Simple Architecture
 
 ![System architecture](docs/architecture.png)
 
@@ -85,7 +59,7 @@ OpenAI LLM
 Grounded Answer
 ```
 
-## 4. Agentic RAG Workflow
+## 3. Agentic RAG Workflow
 
 ```text
 Question
@@ -120,7 +94,7 @@ Generate from KB   [4] Tavily Web Search
                     Insufficient Evidence
 ```
 
-## 5. Technology Stack
+## 4. Technology Stack
 
 | Layer | Technology | Purpose |
 |---|---|---|
@@ -134,7 +108,7 @@ Generate from KB   [4] Tavily Web Search
 | Audit | SQLite | Decision-path logging |
 | Packaging | Docker | Reproducible deployment |
 
-## 6. Project Structure
+## 5. Project Structure
 
 ```text
 Enterprise-HR-Policy-Agentic-RAG-Copilot/
@@ -163,7 +137,7 @@ Enterprise-HR-Policy-Agentic-RAG-Copilot/
 └── README.md
 ```
 
-## 7. Setup
+## 6. Setup
 
 ### Step 1 — Create and activate a virtual environment
 
@@ -219,7 +193,7 @@ python run.py
 
 Open `http://127.0.0.1:8080` and FastAPI docs at `http://127.0.0.1:8080/docs`.
 
-## 8. Classroom Demo Scenarios
+## 7. Scenarios
 
 ### Demo A — Private KB Success
 Ask: **How many annual leave days do employees receive?**
@@ -257,6 +231,6 @@ Ask an ambiguous HR question such as: **What happens if mine is wrong?**
 
 If neither private nor web evidence is sufficient, the workflow can rewrite the query, retry the KB, and eventually stop with insufficient evidence rather than hallucinating.
 
-## 9. What Changed From the IT Support Reference
+## 8. What Changed From the IT Support Reference
 
 The application structure, graph topology, API shape, retrieval logic, ingestion layer, audit layer, Docker setup, and frontend behavior remain the same. Only domain-specific elements were changed: HR prompts, HR configuration names, UI wording, example questions, sample documents, and documentation.
